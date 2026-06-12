@@ -15,8 +15,13 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from two_factor.urls import urlpatterns as tf_urls # Импортираме 2FA пътищата
+from django.contrib.auth.views import LogoutView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('logout/', LogoutView.as_view(next_page='home'), name='logout'),
+    path('', include(tf_urls)),
+    path('', include('records.urls')),
 ]

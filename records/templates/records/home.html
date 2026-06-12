@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center text-center mt-5">
+    <div class="col-md-8 card-custom p-5">
+        <h1 class="display-5 fw-bold mb-4">Система за Медицински Картони</h1>
+        <p class="lead mb-4">Тази система е изградена по стандарта <strong>Zero-Trust Architecture (ZTA)</strong>. Всички заявки се записват, анализират и изискват изрично удостоверяване.</p>
+        
+        {% if user.is_authenticated %}
+            <div class="alert alert-success" role="alert">
+                Вие сте успешно удостоверен. Можете да достъпите картоните си.
+            </div>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg mt-3">Към Дашборда</a>
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                Оторизацията е задължителна за достъп до данните.
+            </div>
+            <a href="{% url 'two_factor:login' %}" class="btn btn-primary btn-lg mt-3">Удостоверяване на самоличност</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

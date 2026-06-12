@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zero-Trust Health System</title>
+    <!-- Включваме модерен Bootstrap 5 дизайн -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f1f5f9; color: #0f172a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar-custom { background-color: #1e293b; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .navbar-custom .navbar-brand, .navbar-custom .nav-link { color: #f8fafc; font-weight: 500; }
+        .card-custom { border: none; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); background: white; }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-custom mb-5">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">🛡️ ZTA Medical</a>
+            <div class="d-flex align-items-center">
+                {% if user.is_authenticated %}
+                    <span class="text-light me-4">Д-р {{ user.username }}</span>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-info btn-sm me-2">Картони</a>
+                    <form action="{% url 'logout' %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Изход</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'two_factor:login' %}" class="btn btn-primary btn-sm">Сигурен Вход</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        {% block content %}
+
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
